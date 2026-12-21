@@ -55,7 +55,16 @@ window.DIARY = {
     {
       day: 1, week: 1, look: "ruled", motif: "key", tone: "sand",
       title: "The Goodnight We Delay",
-      poem: ["The call goes quiet,", "but neither of us hangs up.", "Two shadows wait", "for one more word."],
+      poem: [
+        "The call goes quiet,",
+        "but neither of us hangs up.",
+        "Outside, the ordinary night",
+        "keeps moving through its windows.",
+        "Inside this small rectangle of light,",
+        "two voices make a shelter.",
+        "We wait for one more word;",
+        "it is enough to keep the warmth."
+      ],
       letter: [
         "Tonight, I keep checking the time even though it cannot change anything.",
         "The hardest part is not the distance. It is the last minute of a call, when every word feels too small to leave with.",
@@ -67,7 +76,16 @@ window.DIARY = {
     {
       day: 2, week: 1, look: "postcard", motif: "clock", tone: "blue",
       title: "Two Hours Apart",
-      poem: ["I look at the same moon,", "not knowing which cloud holds you,", "only knowing", "the light remembers both."],
+      poem: [
+        "I look for you in the evening sky:",
+        "the pale moon, the crowded stars,",
+        "the clouds that pass like unfinished letters.",
+        "You see a different sky.",
+        "Perhaps the same moon.",
+        "Perhaps a different silence.",
+        "Still, somewhere above both of us,",
+        "the dark has room for every name."
+      ],
       letter: [
         "There are two kinds of distance: the number of kilometres, and the few quiet seconds before a reply.",
         "I do not always know what your sky looks like, but I know the feeling of looking up and thinking of you.",
@@ -80,7 +98,16 @@ window.DIARY = {
     {
       day: 3, week: 1, look: "receipt", motif: "cup", tone: "blush",
       title: "Tell Me What You Ate",
-      poem: ["How simple to ask", "for a list of ordinary things:", "lunch, weather, sleep—", "and call it wanting you."],
+      poem: [
+        "Tell me what the day tasted like:",
+        "the hurried lunch,",
+        "the drink left warming beside you,",
+        "the small comfort of knowing",
+        "where your evening began.",
+        "Ordinary details become constellations",
+        "when they are all I have",
+        "of the distance between us."
+      ],
       letter: [
         "Sometimes I ask the smallest questions because I want to see the whole day.",
         "What did you eat? How was the weather? Did you sleep? Which song stayed with you?",
@@ -93,7 +120,16 @@ window.DIARY = {
     {
       day: 4, week: 1, look: "night", motif: "umbrella", tone: "lilac",
       title: "In the Middle of the Fight",
-      poem: ["A call drops before", "the hard sentence finds its meaning.", "I sit alone with words", "that should have been softer."],
+      poem: [
+        "A call breaks in the middle",
+        "of a sentence we should have softened.",
+        "The screen becomes a mirror",
+        "for everything neither of us meant.",
+        "I hold the silence too tightly;",
+        "it bruises into midnight.",
+        "Still, beneath every unanswered word,",
+        "I hear the wish to begin again."
+      ],
       letter: [
         "Tonight we let one small misunderstanding become a storm.",
         "You said something, I answered badly, and the screen went silent before either of us knew what it meant.",
@@ -107,7 +143,16 @@ window.DIARY = {
     {
       day: 5, week: 1, look: "receipt", motif: "camera", tone: "blush",
       title: "A Plan Made of Minutes",
-      poem: ["No map, no grand arrival,", "only a time and a promise:", "be here when the clock", "forgets to hurry."],
+      poem: [
+        "No map is needed for this meeting:",
+        "one evening reserved,",
+        "one hour left unclaimed",
+        "by anyone or anything else.",
+        "We arrive through numbers",
+        "and leave through a goodnight.",
+        "In the space between our voices",
+        "a small road opens."
+      ],
       letter: [
         "This morning we are quieter than yesterday. Not because nothing happened, but because we finally know what matters.",
         "I make a plan that can fit inside a phone: one evening, no hurry, no one else talking over us.",
@@ -120,7 +165,16 @@ window.DIARY = {
     {
       day: 6, week: 1, look: "grid", motif: "suitcase", tone: "lilac",
       title: "Small Things for the Next Call",
-      poem: ["Turn the camera toward rain.", "Save the song before it ends.", "Stay for the silence;", "it knows both of us."],
+      poem: [
+        "Turn the camera toward the rain.",
+        "Let the wet window become the view.",
+        "Save the song before it ends.",
+        "Name the things we almost forgot.",
+        "Stay when the conversation grows quiet;",
+        "quiet does not mean alone.",
+        "Two lives may share one silence",
+        "and make it feel like a place."
+      ],
       letter: [
         "I keep a list of small things we can do before the distance has to feel like an ending.",
         "Watch a sunset together. Share a song. Describe the view outside your window.",
@@ -133,7 +187,17 @@ window.DIARY = {
     {
       day: 7, week: 1, look: "board", motif: "camera", tone: "rose",
       title: "Still Here",
-      poem: ["At the end of seven days,", "I carry one line in both hands:", "even from far away,", "you are not alone."],
+      poem: [
+        "At the end of seven days",
+        "I carry no grand proof:",
+        "only one line beside the other",
+        "until it becomes a bridge.",
+        "A message in the morning.",
+        "A voice in the dark.",
+        "A promise made gently:",
+        "even from far away,",
+        "neither of us walks alone."
+      ],
       letter: [
         "This is the last page, but not the last conversation.",
         "Seven days has been enough to notice how much distance can hold: doubt, patience, care, and a little stubborn hope.",

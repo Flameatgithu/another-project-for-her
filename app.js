@@ -56,6 +56,12 @@
     const n = new Date();
     return n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate());
   }
+  function lastWeekStartISO() {
+    const n = new Date();
+    n.setHours(12, 0, 0, 0);
+    n.setDate(n.getDate() - 6);
+    return n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate());
+  }
   function freshState() {
     return {
       lang: 'en',
@@ -63,7 +69,7 @@
         herName: '', hisName: '',
         herCity: DATA.en.defaults.herCity || '', hisCity: DATA.en.defaults.hisCity || '',
         herTz: DATA.en.defaults.herTz, hisTz: DATA.en.defaults.hisTz,
-        startDate: todayISO()
+        startDate: lastWeekStartISO()
       },
       details: { en: {}, ur: {} },
       edits: { en: {}, ur: {} },
@@ -82,11 +88,11 @@
       if (p && typeof p === 'object') {
         if (p.lang === 'ur' || p.lang === 'en') s.lang = p.lang;
         if (p.settings && typeof p.settings === 'object') {
-          ['herName', 'hisName', 'herCity', 'hisCity', 'herTz', 'hisTz', 'startDate'].forEach((k) => {
+          ['herName', 'hisName', 'herCity', 'hisCity', 'herTz', 'hisTz'].forEach((k) => {
             if (typeof p.settings[k] === 'string') s.settings[k] = p.settings[k];
           });
         }
-        if (!s.settings.startDate) s.settings.startDate = todayISO();
+        if (!s.settings.startDate) s.settings.startDate = lastWeekStartISO();
         if (!s.settings.herTz) s.settings.herTz = DATA.en.defaults.herTz;
         if (!s.settings.hisTz) s.settings.hisTz = DATA.en.defaults.hisTz;
         if (!s.settings.herCity) s.settings.herCity = DATA.en.defaults.herCity || '';

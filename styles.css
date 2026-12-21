@@ -539,13 +539,13 @@ svg { display: block; }
 .letter { font-family: var(--body); font-size: clamp(.9rem, .45vw + .56rem, 1rem); line-height: 1.72; color: #3a2c26; }
 .letter p { margin: 0 0 .68em; }
 .day-poem {
-  margin: 16px 0 4px;
-  padding: 11px 14px 10px;
+  margin: 12px 0 2px;
+  padding: 14px 16px 13px;
   border-left: 2px solid rgba(164, 85, 79, .48);
   color: var(--wine);
   font-family: var(--hand);
-  font-size: clamp(1rem, 1.25vw, 1.16rem);
-  line-height: 1.42;
+  font-size: clamp(1.08rem, 1.45vw, 1.28rem);
+  line-height: 1.38;
   text-align: left;
 }
 .day-poem span { display: block; }
