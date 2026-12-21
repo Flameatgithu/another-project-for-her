@@ -1,6 +1,6 @@
 /* ============================================================
    Yours, From Here — application
-   A one-week (7-day) long-distance diary · English + اردو
+   A one-week (7-day) long-distance diary · English
    Vanilla JS, no build step. All data stays in this browser.
    ============================================================ */
 (function () {
@@ -289,11 +289,7 @@
 
   /* ══════════════════ COVER ══════════════════ */
   function langSwitchHtml(cls) {
-    const curLang = state.lang;
-    return '<div class="lang-switch ' + (cls || '') + '" role="group" aria-label="' + escAttr(U('languageLabel')) + '">' +
-      '<button type="button" data-set-lang="en" class="' + (curLang === 'en' ? 'is-active' : '') + '" aria-pressed="' + (curLang === 'en') + '">EN</button>' +
-      '<button type="button" data-set-lang="ur" lang="ur" class="' + (curLang === 'ur' ? 'is-active' : '') + '" aria-pressed="' + (curLang === 'ur') + '">اردو</button>' +
-      '</div>';
+    return '';
   }
   function renderCover() {
     const el = $('#coverStage');
@@ -307,9 +303,7 @@
     el.innerHTML =
       '<div class="cover-top">' +
         '<div class="cover-top__note">' + esc(t('siteTopLeft')) + '</div>' +
-        '<div class="cover-top__actions">' +
-          langSwitchHtml('') +
-        '</div>' +
+        '<div class="cover-top__actions"></div>' +
       '</div>' +
       '<div class="cover-scene">' +
         '<div class="desk-envelope" aria-hidden="true"><span></span><span></span><span></span></div>' +
@@ -373,7 +367,6 @@
         '<nav class="weeks" aria-label="' + escAttr(t('weekNavAria')) + '">' + pills + '</nav>' +
         '<div class="topbar__right">' +
           '<div class="topbar__actions">' +
-            langSwitchHtml('lang-switch--top') +
             '<button type="button" class="icon-btn" data-action="contents" title="' + escAttr(t('contents')) + '" aria-label="' + escAttr(t('contents')) + '"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg></button>' +
             '<button type="button" class="icon-btn' + (soundOn ? ' is-on' : '') + '" data-action="sound" title="' + escAttr(soundLabel) + '" aria-label="' + escAttr(soundLabel) + '" aria-pressed="' + soundOn + '"><svg class="icon" aria-hidden="true"><use href="#' + (soundOn ? 'i-music' : 'i-music-off') + '"></use></svg></button>' +
           '</div>' +
@@ -878,7 +871,6 @@
       '<div class="drawer__foot">' +
         '<button type="button" class="btn-solid" data-action="print"><svg class="icon" aria-hidden="true" style="width:15px;height:15px"><use href="#i-print"></use></svg>' + esc(t('printSave')) + '</button>' +
         '<p class="field__hint" style="margin:0">' + esc(t('printHint')) + '</p>' +
-        '<div class="foot-row"><span class="drawer__eyebrow" style="margin:0">' + esc(t('languageLabel')) + '</span>' + langSwitchHtml('lang-switch--ink') + '</div>' +
       '</div>';
     resetDrawerScroll('#contentsDrawer');
   }
@@ -985,13 +977,6 @@
               '<button type="button" class="btn-outline' + (state.editing ? ' is-on' : '') + '" data-action="edit-toggle"><svg class="icon" style="width:14px;height:14px" aria-hidden="true"><use href="#i-pen"></use></svg>' + esc(state.editing ? t('doneEditing') : t('editPages')) + '</button>' +
               '<button type="button" class="btn-outline btn-outline--danger" data-action="restore-words"><svg class="icon" style="width:14px;height:14px" aria-hidden="true"><use href="#i-reset"></use></svg>' + esc(t('restoreWords')) + '</button>' +
             '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="form-section">' +
-          '<h3 class="form-section__title">' + esc(t('languageLabel')) + '</h3>' +
-          '<div class="lang-choice" role="group" aria-label="' + escAttr(t('languageLabel')) + '">' +
-            '<button type="button" data-set-lang="en" class="' + (ur ? '' : 'is-active') + '" aria-pressed="' + (!ur) + '">English</button>' +
-            '<button type="button" data-set-lang="ur" lang="ur" class="' + (ur ? 'is-active' : '') + '" aria-pressed="' + ur + '">اردو</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -1501,6 +1486,26 @@
   let touchStart = null;
   const stageEl = $('.stage');
   if (stageEl) {
+    stageEl.addEventListener('mousemove', function (e) {
+      if (reducedMotion || state.editing || activeModal || activeDrawer) return;
+      const spread = $('.book-spread');
+      if (!spread) return;
+      const rect = stageEl.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - .5;
+      const y = (e.clientY - rect.top) / rect.height - .5;
+      spread.style.transform = 'perspective(1800px) rotateX(' + (-y * 1.2).toFixed(2) + 'deg) rotateY(' + (x * 1.8).toFixed(2) + 'deg)';
+    });
+    stageEl.addEventListener('mouseleave', function () {
+      const spread = $('.book-spread');
+      if (spread) spread.style.transform = '';
+    });
+    stageEl.addEventListener('click', function (e) {
+      if (state.editing || activeModal || activeDrawer || e.target.closest('button, input, textarea, [contenteditable="true"], .week-toc__item')) return;
+      const rect = stageEl.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left) / rect.width;
+      if (ratio < .18) prevSpread();
+      else if (ratio > .82) nextSpread();
+    });
     stageEl.addEventListener('touchstart', function (e) {
       if (e.touches.length !== 1 || state.editing || activeModal || activeDrawer) { touchStart = null; return; }
       const t = e.target;
