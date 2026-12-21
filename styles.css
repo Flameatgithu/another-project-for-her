@@ -538,6 +538,24 @@ svg { display: block; }
 }
 .letter { font-family: var(--body); font-size: clamp(.9rem, .45vw + .56rem, 1rem); line-height: 1.72; color: #3a2c26; }
 .letter p { margin: 0 0 .68em; }
+.day-poem {
+  margin: 16px 0 4px;
+  padding: 11px 14px 10px;
+  border-left: 2px solid rgba(164, 85, 79, .48);
+  color: var(--wine);
+  font-family: var(--hand);
+  font-size: clamp(1rem, 1.25vw, 1.16rem);
+  line-height: 1.42;
+  text-align: left;
+}
+.day-poem span { display: block; }
+.is-ur .day-poem {
+  border-left: 0;
+  border-right: 2px solid rgba(164, 85, 79, .48);
+  font-family: var(--urdu);
+  text-align: right;
+  line-height: 1.9;
+}
 .letter > p:first-of-type::first-letter {
   font-family: var(--serif); font-style: italic; font-weight: 500; float: left;
   font-size: 3.45em; line-height: .76; padding: 6px 8px 0 0; color: var(--wine);

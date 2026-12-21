@@ -302,7 +302,6 @@
       '<div class="cover-top">' +
         '<div class="cover-top__note">' + esc(t('siteTopLeft')) + '</div>' +
         '<div class="cover-top__actions">' +
-          '<button type="button" class="btn-ghost" data-action="personalize"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg>' + esc(t('makeItYours')) + '</button>' +
           langSwitchHtml('') +
         '</div>' +
       '</div>' +
@@ -357,7 +356,6 @@
         '<span class="week-pill__dots" aria-hidden="true">' + dots.join('') + '</span>' +
       '</button>';
     }).join('');
-    const herLabel = clockCity('her'), hisLabel = clockCity('his');
     const soundOn = SoundEngine.active;
     const soundLabel = soundOn ? t('soundOn') : t('soundOff');
     el.innerHTML =
@@ -368,23 +366,9 @@
         '</button>' +
         '<nav class="weeks" aria-label="' + escAttr(t('weekNavAria')) + '">' + pills + '</nav>' +
         '<div class="topbar__right">' +
-          '<div class="clocks">' +
-            '<div class="clock clock--you" role="group" aria-label="' + escAttr(t('clockYouAria', { name: herLabel })) + '">' +
-              '<span class="clock__label"><i></i>' + esc(t('clockYou')) + '</span>' +
-              '<span class="clock__time" data-clock="her">' + esc(fmtTime(state.settings.herTz)) + '</span>' +
-              '<span class="clock__city">' + esc(herLabel) + '</span>' +
-            '</div>' +
-            '<div class="clocks__path" aria-hidden="true"><svg viewBox="0 0 40 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M2 11 C10 2 24 2 38 7" stroke-dasharray="2 4"/></svg><span>✈</span></div>' +
-            '<div class="clock clock--me" role="group" aria-label="' + escAttr(t('clockMeAria')) + '">' +
-              '<span class="clock__label">' + esc(t('clockMe')) + '<i></i></span>' +
-              '<span class="clock__time" data-clock="his">' + esc(fmtTime(state.settings.hisTz)) + '</span>' +
-              '<span class="clock__city">' + esc(hisLabel) + '</span>' +
-            '</div>' +
-          '</div>' +
           '<div class="topbar__actions">' +
             langSwitchHtml('lang-switch--top') +
             '<button type="button" class="icon-btn" data-action="contents" title="' + escAttr(t('contents')) + '" aria-label="' + escAttr(t('contents')) + '"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg></button>' +
-            '<button type="button" class="icon-btn" data-action="personalize" title="' + escAttr(t('personalizeTitle')) + '" aria-label="' + escAttr(t('personalizeTitle')) + '"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg></button>' +
             '<button type="button" class="icon-btn' + (soundOn ? ' is-on' : '') + '" data-action="sound" title="' + escAttr(soundLabel) + '" aria-label="' + escAttr(soundLabel) + '" aria-pressed="' + soundOn + '"><svg class="icon" aria-hidden="true"><use href="#' + (soundOn ? 'i-music' : 'i-music-off') + '"></use></svg></button>' +
           '</div>' +
         '</div>' +
@@ -483,7 +467,7 @@
     '</details>';
   }
   function dayLeft(day, num) {
-    const idT = 'd' + day.day + '-title', idR = 'd' + day.day + '-remember', idS = 'd' + day.day + '-sought';
+    const idT = 'd' + day.day + '-title';
     const inner =
       '<div class="day-left">' +
         '<div class="day-meta">' +
@@ -503,18 +487,7 @@
             '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="remember-card">' +
-          '<p class="remember-card__label">' + esc(t('rememberedLabel')) + '</p>' +
-          '<p class="remember-card__text" ' + editAttrs(idR) + '>' + plain(idR, day.remembered) + '</p>' +
-        '</div>' +
         glossaryHtml(day) +
-        '<div class="sought">' +
-          '<span class="sought__icon" aria-hidden="true"><svg class="icon"><use href="#i-heart"></use></svg></span>' +
-          '<div class="sought__body">' +
-            '<span class="sought__label">' + esc(t('soughtLabel')) + '</span>' +
-            '<p class="sought__text" ' + editAttrs(idS) + '>' + plain(idS, day.sought) + '</p>' +
-          '</div>' +
-        '</div>' +
       '</div>';
     return pageHtml('left', inner, num, 'page__scroll--flex');
   }
@@ -526,15 +499,15 @@
     }).join('');
     const last = letter[letter.length - 1] || '';
     const hasSignoff = /Yours, from here|تمہارا، یہیں سے/.test(last);
-    const idPs = 'd' + day.day + '-ps';
+    const poem = day.poem || [];
+    const poemHtml = poem.length
+      ? '<blockquote class="day-poem">' + poem.map(function (line) { return '<span>' + esc(line) + '</span>'; }).join('') + '</blockquote>'
+      : '';
     const inner =
       '<p class="salutation">' + esc(salutation()) + '</p>' +
       '<div class="letter">' + paras + '</div>' +
-      (hasSignoff ? '' : signatureHtml()) +
-      '<div class="day-ps">' +
-        '<span class="day-ps__label">' + esc(t('psLabel')) + '</span>' +
-        '<p ' + editAttrs(idPs) + '>' + plain(idPs, day.ps) + '</p>' +
-      '</div>';
+      poemHtml +
+      (hasSignoff ? '' : signatureHtml());
     return pageHtml('right', inner, num);
   }
 
@@ -580,7 +553,7 @@
   }
   function finaleRight(num) {
     const D = cur(), f = D.finale;
-    const rows = (D.details || []).map((row, i) =>
+    let rows = (D.details || []).map((row, i) =>
       '<li>' +
         '<span class="heart-list__num">' + pad(i + 1) + '</span>' +
         '<div class="heart-list__body">' +
@@ -589,6 +562,11 @@
         '</div>' +
       '</li>'
     ).join('');
+    if (!rows) {
+      rows = state.lang === 'ur'
+        ? '<li><span class="heart-list__num">I</span><div class="heart-list__body"><span class="heart-list__label">یاد رکھو</span><p class="heart-list__value">قریب رہنے کے لیے ایک ہی بات کافی ہے: دوبارہ کوشش کرنا۔</p></div></li>'
+        : '<li><span class="heart-list__num">I</span><div class="heart-list__body"><span class="heart-list__label">Remember</span><p class="heart-list__value">One honest attempt is enough to begin again.</p></div></li>';
+    }
     const inner =
       '<p class="eyebrow" ' + editAttrs('fin-list-eyebrow') + '>' + plain('fin-list-eyebrow', f.listEyebrow) + '</p>' +
       '<h2 class="page-title" ' + editAttrs('fin-list-title', true) + '>' + rich('fin-list-title', f.listTitleHtml) + '</h2>' +
@@ -1286,16 +1264,15 @@
       '</div></section>';
       D.days.filter(function (d) { return d.week === w.id; }).forEach(function (d) {
         const letter = '<p>' + esc(salutation()) + '</p>' + (d.letter || []).map(function (p) { return '<p>' + esc(withHer(p)) + '</p>'; }).join('');
+        const poemLines = (d.poem || []).map(function (line) { return '<span>' + esc(line) + '</span>'; }).join('');
         html += '<section class="print-section">' +
           '<div class="print-day__head">' +
             '<div class="print-day__eyebrow">' + esc(t('dayLabel', { n: d.day })) + '</div>' +
             '<h2 class="print-day__title">' + esc(withHer(d.title)) + '</h2>' +
             '<div class="print-day__date">' + esc(fmtLong(dayDate(d.day), L)) + '</div>' +
           '</div>' +
-          '<div class="print-day__remember"><div class="print-day__label">' + esc(t('rememberedLabel')) + '</div><p>' + esc(withHer(d.remembered)) + '</p></div>' +
           '<div class="print-day__letter">' + letter + '</div>' +
-          '<p class="print-day__ps"><strong>' + esc(t('psLabel')) + '</strong>' + esc(withHer(d.ps)) + '</p>' +
-          '<div class="print-day__sought"><strong>' + esc(t('soughtLabel')) + '</strong> ' + esc(withHer(d.sought)) + '</div>' +
+          (poemLines ? '<blockquote class="print-day__poem">' + poemLines + '</blockquote>' : '') +
           (/Yours, from here|تمہارا، یہیں سے/.test((d.letter || [])[(d.letter || []).length - 1] || '') ? '' : '<div class="print-sign">' + esc(t('authorSign')) + '<span>' + esc(hisSig()) + '</span></div>') +
         '</section>';
       });
